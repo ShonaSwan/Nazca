@@ -51,8 +51,8 @@ nclmp = length(colmap);
 lncls = colmap([5,135],:);
 
 
-    BCA     =  {'',''};  % boundary condition on advection (top,bot,left,right)
-    BCD     =  {'',''};  % boundary condition on diffusion (top,bot,left,right)
+    BCA     =  {'continuous','closed'};  % boundary condition on advection (top,bot,left,right)
+    BCD     =  {'continuous','closed'};  % boundary condition on diffusion (top,bot,left,right)
 
 Dsm = cal.Dsx;
 

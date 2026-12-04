@@ -14,10 +14,10 @@ save_op   =  1;                   % switch on to save output to file
 plot_cv   =  0;                   % switch on to live plot iterative convergence
 
 % set model domain parameters
-D         =  100e3;               % chamber depth [m]
+D         =  300e3;               % chamber depth [m]
 N         =  100;                 % number of grid points in z-direction
 h         =  D/N;                 % grid spacing (equal in both dimensions, do not set) [m]
-L         =  1.5*D;               % domain width (equal to h for 1-D mode) [m]
+L         =  1*D;               % domain width (equal to h for 1-D mode) [m]
 
 % set model timing parameters
 Nt        =  5e5;                 % number of time steps to take
@@ -47,7 +47,7 @@ minage    =  1e5*yr;              % (20e6 / 7e5)
 T0        =  5;                   % temperature of the top  boundary [deg C]
 T1        =  1350;                % temperature of the mantle  [deg C]
 wlay_c    =  1*h/D;               % thickness of smooth layer boundary (relative to domain depth D)
-maj0      =  [0.64 0.15 0.20 0.01 0 0];  % components (maj comp, H2O) top layer [wt] (will be normalised to unit sum!)
+maj0      =  [0.64 0.15 0.20 0.01 0.005 0.005];  % components (maj comp, H2O) top layer [wt] (will be normalised to unit sum!)
 maj1      =  maj0;                % major element components base layer [wt] (will be normalised to unit sum!)
 dr_maj    =  [1,1,-1,-1,-0,-0]*0e-3;     % Random perturbation of the composition field
 trc0      =  [1,1,1,1,1,1];       % trace elements system layer [wt ppb]
@@ -73,7 +73,7 @@ tau_T     =  (h/4)^2/1e-6;        % wall cooling/assimilation time [s]
 Ptop      =  4.0e7;               % top pressure [Pa]
 
 % set thermo-chemical material parameters
-calID     =  'MORB_lo';           % phase diagram calibration
+calID     =  'MORB_Nov';           % phase diagram calibration
 tau_phs   =  1e2*yr;              % phase change reaction time (set to 0 to tie to dt)
 tau_cex   =  1e3*yr;              % reaction timescale [s] (grain_size^2 / diffusivity)
 reac_w    =  0.01;                % melt fraction threshold (for smooth transition)

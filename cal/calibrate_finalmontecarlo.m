@@ -22,18 +22,18 @@ LO = {'Location','bestoutside'};
 
 % !!!  Run Section to load end-member calibration and prepare for pseudo-component calibration  !!!
 
-Datamode   =  0; 
+Datamode   =  1; 
 
 if Datamode == 0       % Both trends combined 
     load('MORB_FM_FC_Final');
     cal_MORB_combo_6;  
     
 elseif Datamode == 1   % Fractional melting 
-   load('MORB_FM_Final');
+   load('MORB_FM_Final_1');
    cal_MORB_frac_melt;  
 
 elseif Datamode == 2   % Fractional crystalisation  
-    load('MORB_FC_Final'); 
+    load('MORB_FC_Final_1'); 
     cal_MORB_frac_cryst;  
 end 
 
@@ -49,17 +49,22 @@ end
 
 %% Defining the Solidus and Liquidus values for the inital KLB1 composition and the Inital fractional melting composition 
 
- % KLB-1 mantle: example high-pressure range /% Initial melt: example lower-pressure range
+ % KLB-1 mantle:
  PslKLB = [3:1:10, 15:5:50]'; PslFC   = ([2,3])';  % kbar 
- % Obtain these temperatures from MAGEMin at each pressure
- TsolKLB = [1139.24,1151.37,1160.84,1167.95,1172.45,1173.73,1170.75,1190.82,1301.46,1388.83,1457.63,1512.81,1557.59,1594.07,1622.67,1644.58 ];
+ 
+ % Obtain these temperatures from MAGEMin at each pressure (anhydrouse)
+ TsolKLB = [1139.24,1151.37,1160.84,1167.95,1172.45,1173.73,1170.75,1190.82,1301.46,1388.83,1457.63,1512.81,1557.59,1594.07,1622.67,1644.58];
  TliqKLB = [1802.87,1807.59,1812.13,1816.5,1820.7,1824.75,1828.63,1832.38,1849.11,1862.94,1874.35,1883.71,1891.33,1897.43,1902.21,1905.83];
  TsolMelt = [1065.35, 1065.35];
  TliqMelt = [1284.98, 1284.98];
- % TsolMelt = [907.14,909.76,912.47,915.09,917.73,920.37,922.99,925.53,928.12,930.65,933.23];
- % TliqMelt = [1288.33, 1288.45, 1288.57, 1288.67, 1288.79,1288.89,1289.0,1289.11,1289.21,1289.31, 1289.41];
 
-%%
+% Obtain these temperatures from MAGEMin at each pressure (hydrouse)
+ h_TsolKLB  = [1139.24,1151.37,1160.84,1167.95,1172.45,1173.73,1170.75,1190.82,1301.46,1388.83,1457.63,1512.81,1557.59,1594.07,1622.67,1644.58];
+ h_TliqKLB  = [1802.87,1807.59,1812.13,1816.5,1820.7,1824.75,1828.63,1832.38,1849.11,1862.94,1874.35,1883.71,1891.33,1897.43,1902.21,1905.83];
+ h_TsolMelt = [1065.35, 1065.35];
+ h_TliqMelt = [1284.98, 1284.98];
+
+ 
 if Datamode == 0 
 %                   Opx   |  Cpx   |  Spl  |  Ol  |   Pl  | Bio  |Qrt | Phl
 indmem  = logical([ 1 0 0   0 0 0 0   0 0    1 1    0 0 0    0     0    0  ;   % Harzburgite (hrz)
@@ -148,7 +153,7 @@ elseif Datamode == 1
         %  (hrz)     (spx)    (bas)     (hab)
 T0_init = [1850    1600    1120     700];  T0_best = T0_init; 
 A_init  = [7.50     7.0    2.90    4.0];  A_best =  A_init;  
-B_init  = [7.5      7.0    2.50    4.6];  B_best =  B_init; 
+B_init  = [7.50     7.0    2.90    4.0];  B_best =  B_init; 
 r_init  = [30       10     1.80    10.0];  r_best =  r_init; 
 
 elseif Datamode == 2

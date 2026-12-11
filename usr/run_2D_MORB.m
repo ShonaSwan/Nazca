@@ -6,7 +6,7 @@ run('./par_default')
 
 % set run parameters
 
-runID     =  '2D_MORB';            % run identifier
+runID     =  '2D_MORB_Nov';            % run identifier
 restart   =  0;                   % restart from file (0: new run; <1: restart from last; >1: restart from specified frame)
 nop       =  50;                  % output frame plotted/saved every 'nop' time steps
 plot_op   =  1;                   % switch on to live plot results
@@ -14,7 +14,7 @@ save_op   =  1;                   % switch on to save output to file
 plot_cv   =  0;                   % switch on to live plot iterative convergence
 
 % set model domain parameters
-D         =  300e3;               % chamber depth [m]
+D         =  400e3;               % chamber depth [m]
 N         =  100;                 % number of grid points in z-direction
 h         =  D/N;                 % grid spacing (equal in both dimensions, do not set) [m]
 L         =  1*D;               % domain width (equal to h for 1-D mode) [m]
@@ -30,7 +30,7 @@ tracer_sw =  0;                   % Tracer point switch
 
 % model set up switches (plume or MOR)
 init_mode =  'MOR';               % 'plume' or 'MOR'
-bndmode   =  0;                   % boundary assimilation mode ( 0 = MOR 1/2; 1 = MOR full; 2 = Plume only (closed sides);
+bndmode   =  1;                   % boundary assimilation mode ( 0 = MOR 1/2; 1 = MOR full; 2 = Plume only (closed sides);
 meansw    =  0;                   % 0 = Geometric mean 1 = Arithmetic mean
 
 %Extract, Extrude, and Intrude melt
@@ -97,7 +97,7 @@ n_disl    =   1.0;                % dislocation creep powerlaw
 lmbd_melt =   27;                 % exponential melt weakening prefactor
 b_perm    =  100;                 % permeability geometric factor [50-1000]
 cff_reg   =   0;                  % rheological coefficient regularisation level
-buoy      =   0;                  % switch between active and passive flow
+buoy      =   1;                  % switch between active and passive flow
 Delta     =  100;                 % dispersivity correlation length [m]
 km        =  1e-9;                % minimum diffusivity for regularisation [m2/s]
 kx        =  1e-9;                % minimum diffusivity for regularisation [m2/s]
